@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Bookings - Grand Palace Hotel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: rgba(44, 62, 80, 0.95); color: white; padding: 1rem 0; backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav-left { font-size: 1.3em; font-weight: bold; color: #f39c12; }
+        nav ul { list-style: none; display: flex; }
+        nav li { margin: 0 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        nav a:hover { color: #f39c12; transform: translateY(-2px); }
+        .logout-btn { background: linear-gradient(45deg, #e74c3c, #c0392b); padding: 10px 20px; border-radius: 25px; font-size: 0.9em; cursor: pointer; border: none; color: white; transition: all 0.3s; }
+        .logout-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); }
+        .page-title { text-align: center; margin: 40px 0; color: white; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .bookings-container { background: rgba(255,255,255,0.95); padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+        .booking-card { background: rgba(248, 249, 250, 0.9); border-left: 6px solid #3498db; padding: 25px; margin: 25px 0; border-radius: 15px; transition: all 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .booking-card:hover { transform: translateX(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .booking-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .booking-id { font-weight: 600; color: #2c3e50; font-size: 1.1em; }
+        .booking-date { color: #7f8c8d; font-size: 0.95em; font-weight: 500; }
+        .booking-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .detail-item { display: flex; flex-direction: column; }
+        .detail-label { font-weight: 600; color: #2c3e50; margin-bottom: 8px; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-value { color: #34495e; font-weight: 500; font-size: 1.1em; }
+        .no-bookings { text-align: center; padding: 80px 20px; color: #7f8c8d; }
+        .no-bookings h3 { margin-bottom: 25px; font-size: 1.8em; color: #2c3e50; }
+        .no-bookings p { font-size: 1.1em; margin-bottom: 30px; }
+        .btn { display: inline-block; background: linear-gradient(45deg, #3498db, #2980b9); color: white; padding: 15px 35px; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4); }
+        .table-type-low { border-left-color: #27ae60; }
+        .table-type-medium { border-left-color: #f39c12; }
+        .table-type-premium { border-left-color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="nav-left">Grand Palace Hotel</div>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="book.html">Book Table</a></li>
+                    <li><a href="view.html">View Bookings</a></li>
+                    <li><a href="database-viewer.html">Database</a></li>
+                </ul>
+                <script>
+                    function logout() {
+                        localStorage.removeItem('currentUser');
+                        window.location.href = 'login.html';
+                    }
+                </script>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">📊 Your Bookings</h1>
+        
+        <div class="bookings-container">
+            <div id="bookingsList">
+                <!-- Bookings will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple view bookings handler
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookings();
+        });
+        
+        function loadBookings() {
+            const bookingsList = document.getElementById('bookingsList');
+            if (!bookingsList) return;
+            
+            const bookings = JSON.parse(localStorage.getItem('tableBookings') || '[]');
+            
+            if (bookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="no-bookings">
+                        <h3>No bookings found</h3>
+                        <p>You haven't made any table bookings yet.</p>
+                        <a href="book.html" class="btn">Make Your First Booking</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort bookings by date (newest first)
+            bookings.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            const prices = { 'Low': 2000, 'Medium': 4000, 'Premium': 8000 };
+            
+            const bookingsHTML = bookings.map(booking => {
+                const tableTypeClass = `table-type-${booking.tableType.toLowerCase()}`;
+                const price = prices[booking.tableType] || 0;
+                
+                return `
+                    <div class="booking-card ${tableTypeClass}">
+                        <div class="booking-header">
+                            <div class="booking-id">Booking ID: ${booking.id}</div>
+                            <div class="booking-date">${booking.date} at ${booking.time}</div>
+                        </div>
+                        <div class="booking-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Name</div>
+                                <div class="detail-value">${booking.name}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Mobile</div>
+                                <div class="detail-value">${booking.mobile}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Email</div>
+                                <div class="detail-value">${booking.email}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Hotel</div>
+                                <div class="detail-value">${booking.hotelName}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Guests</div>
+                                <div class="detail-value">${booking.guests}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Table Type</div>
+                                <div class="detail-value">${booking.tableType} - ₹${price}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            bookingsList.innerHTML = bookingsHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwaraka  - Table Booking</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: rgba(44, 62, 80, 0.95); color: white; padding: 1rem 0; backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .nav-left { font-size: 1.3em; font-weight: bold; color: #f39c12; }
+        nav ul { list-style: none; display: flex; }
+        nav li { margin: 0 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        nav a:hover { color: #f39c12; transform: translateY(-2px); }
+        .nav-right { display: flex; gap: 10px; }
+        .nav-right a { background: linear-gradient(45deg, #3498db, #2980b9); padding: 10px 20px; border-radius: 25px; font-size: 0.9em; transition: all 0.3s; }
+        .nav-right a:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4); }
+        .hero { text-align: center; padding: 80px 0; background: rgba(255,255,255,0.1); margin: 30px 0; border-radius: 20px; backdrop-filter: blur(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .hero h1 { font-size: 3em; margin-bottom: 20px; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.3em; margin-bottom: 40px; color: rgba(255,255,255,0.9); }
+        .btn { display: inline-block; background: linear-gradient(45deg, #f39c12, #e67e22); color: white; padding: 15px 35px; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(243, 156, 18, 0.4); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 50px 0; }
+        .feature { text-align: center; padding: 40px; background: rgba(255,255,255,0.95); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transition: all 0.3s; backdrop-filter: blur(10px); }
+        .feature:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .feature h3 { color: #2c3e50; margin-bottom: 20px; font-size: 1.5em; font-weight: 600; }
+        .feature p { color: #34495e; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="nav-left">Dwaraka</div>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="book.html">Book Table</a></li>
+                    <li><a href="view.html">View Bookings</a></li>
+                    <li><a href="database-viewer.html">Database</a></li>
+                </ul>
+                <div class="nav-right">
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🏨 Welcome to Grand Palace Hotel</h1>
+            <p>Experience luxury dining in the heart of the city with world-class hospitality</p>
+            <a href="book.html" class="btn">Book Your Table Now</a>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Easy Booking</h3>
+                <p>Simple and quick table reservation process</p>
+            </div>
+            <div class="feature">
+                <h3>Multiple Options</h3>
+                <p>Choose from Low, Medium, and Premium table types</p>
+            </div>
+            <div class="feature">
+                <h3>View History</h3>
+                <p>Track all your previous bookings in one place</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
